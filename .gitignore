@@ -5,3 +5,4 @@ data/store/uploads/*
 !data/store/.gitkeep
 data/store/.session-secret
 tsconfig.tsbuildinfo
+.push-env
