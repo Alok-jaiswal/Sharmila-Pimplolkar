@@ -22,6 +22,7 @@ export default function LanguageSwitcher({ lang, compact }: Props) {
   return (
     <Link
       href={href}
+      onClick={() => { document.cookie = `NEXT_LOCALE=${target}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`; }}
       className={`inline-flex items-center justify-center gap-1.5 rounded-full font-semibold transition ${compact ? "h-11 w-11 border border-ink-200 text-navy-900 hover:border-saffron-400 hover:bg-saffron-50" : "text-white/85 hover:text-white"}`}
       lang={target}
       aria-label={lang}

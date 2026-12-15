@@ -4,6 +4,22 @@ A premium, Marathi-first (English secondary), fully responsive public-leadership
 
 > **Status of the site:** an **independent public information website**. It is not the official website of the Thane Municipal Corporation or the Government of Maharashtra and claims no government endorsement. See `/disclaimer`.
 
+## Deployment
+
+### Frontend-only (static) — recommended for free hosting
+
+```bash
+npm run export:static   # writes the static site to ./out
+```
+
+The export pre-renders every public page in both languages, keeps the gallery/lightbox, navigation and language memory, and emits `sitemap.xml`, `robots.txt` and `og.png`. It contains **no server code**: the admin panel and API are excluded, and the Citizen Connect / Contact forms show an honest "not available on the static version" notice with the official TMC helplines. To receive submissions on a static host, set `NEXT_PUBLIC_FORM_ENDPOINT` to a form service (Formspree, Getform, Basin…) before building.
+
+**Render Static Site:** the repository's `render.yaml` is a Blueprint for this mode — build command `npm install && npm run export:static`, publish directory `out`. Create it with *New → Blueprint* and connect the repository.
+
+### Full application (server)
+
+Deploy with `npm run build` + `npm run start` (e.g. Render Web Service — see `render.web-service.yaml`). This keeps the admin panel, content editing, image uploads and the citizen submission store. Note that ephemeral filesystems reset stored submissions on restart; connect a database via `lib/store.ts` for persistence.
+
 ## Quick start
 
 ```bash

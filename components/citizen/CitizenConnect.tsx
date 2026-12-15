@@ -219,15 +219,29 @@ interface FormProps {
   errMsg: Err;
 }
 
+type SubmitState = { status: "idle" | "submitting" | "success" | "error" | "unavailable"; reference?: string; forwarded?: boolean };
+
+/** Static builds have no API: submit to a form service when NEXT_PUBLIC_FORM_ENDPOINT is set, otherwise show a notice. */
+const STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
+
 function useSubmit(lang: Locale) {
-  const [state, setState] = useState<{ status: "idle" | "submitting" | "success" | "error"; reference?: string; forwarded?: boolean }>({ status: "idle" });
+  const [state, setState] = useState<SubmitState>({ status: "idle" });
   const submit = async (form: FormData) => {
+    if (STATIC && !FORM_ENDPOINT) {
+      setState({ status: "unavailable" });
+      return;
+    }
     setState({ status: "submitting" });
     form.set("lang", lang);
     try {
-      const res = await fetch("/api/citizen", { method: "POST", body: form });
+      const res = await fetch(STATIC ? FORM_ENDPOINT : "/api/citizen", {
+        method: "POST",
+        body: form,
+        headers: STATIC ? { Accept: "application/json" } : undefined,
+      });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; reference?: string; forwarded?: boolean };
-      if (res.ok && json.ok) setState({ status: "success", reference: json.reference, forwarded: json.forwarded });
+      if (res.ok) setState({ status: "success", reference: STATIC ? undefined : json.reference, forwarded: STATIC ? false : json.forwarded });
       else setState({ status: "error" });
     } catch {
       setState({ status: "error" });
@@ -236,22 +250,37 @@ function useSubmit(lang: Locale) {
   return { state, submit, reset: () => setState({ status: "idle" }) };
 }
 
-function SuccessPanel({ state, dict, onAgain }: { state: { reference?: string; forwarded?: boolean }; dict: Dictionary; onAgain: () => void }) {
+function SuccessPanel({ state, dict, onAgain }: { state: SubmitState; dict: Dictionary; onAgain: () => void }) {
   const c = dict.citizen;
   const ref = state.reference ?? "";
+  if (state.status === "unavailable") {
+    return (
+      <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="py-6 text-center" role="status" aria-live="polite">
+        <span className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-amber-50 text-amber-600 ring-8 ring-amber-50/60">
+          <Info className="h-8 w-8" aria-hidden />
+        </span>
+        <h3 className="font-display mt-5 text-[22px] font-semibold text-navy-900">{dict.contact.officeTitle}</h3>
+        <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ink-500">{c.staticNotice}</p>
+        <div className="mx-auto mt-5 inline-flex flex-col items-center gap-1 rounded-2xl bg-navy-900 px-6 py-4 text-white">
+          <span className="text-[11px] uppercase tracking-[0.16em] text-gold-300">{c.helpline}</span>
+          <a href="tel:+912225331590" className="font-mono text-[18px] tracking-wider" dir="ltr">{tmcContact.helpline}</a>
+        </div>
+      </motion.div>
+    );
+  }
   return (
     <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="py-6 text-center" role="status" aria-live="polite">
       <span className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60">
         <CheckCircle2 className="h-8 w-8" aria-hidden />
       </span>
       <h3 className="font-display mt-5 text-[24px] font-semibold text-navy-900">{c.success.title}</h3>
-      <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ink-500">{c.success.text}</p>
-      <div className="mx-auto mt-5 inline-flex flex-col items-center rounded-2xl bg-navy-900 px-6 py-4 text-white">
+      <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ink-500">{ref ? c.success.text : c.success.textNoReference}</p>
+      {ref && <div className="mx-auto mt-5 inline-flex flex-col items-center rounded-2xl bg-navy-900 px-6 py-4 text-white">
         <span className="text-[11px] uppercase tracking-[0.16em] text-gold-300">{c.success.reference}</span>
         <span className="mt-1 font-mono text-[20px] tracking-wider" dir="ltr">
           {ref}
         </span>
-      </div>
+      </div>}
       {state.forwarded && <p className="mt-3 text-[12px] text-emerald-700">✓ {langForwarded(dict)}</p>}
       <div className="mt-6">
         <Button variant="secondary" onClick={onAgain}>
@@ -316,7 +345,8 @@ function GrievanceForm({ lang, dict, errMsg }: FormProps) {
     await submit(fd);
   };
 
-  if (state.status === "success") return <SuccessPanel state={state} dict={dict} onAgain={() => { reset(); setV({}); setFile(null); }} />;
+  if (state.status === "success" || state.status === "unavailable") return <SuccessPanel state={state} dict={dict} onAgain={() => { reset(); setV({}); setFile(null); }} />;
+  if (STATIC && !FORM_ENDPOINT) return <SuccessPanel state={{ status: "unavailable" }} dict={dict} onAgain={() => undefined} />;
 
   return (
     <form onSubmit={onSubmit} noValidate>
@@ -455,7 +485,8 @@ function SimpleForm({ lang, dict, type, title, fields, errMsg }: FormProps & { t
     await submit(fd);
   };
 
-  if (state.status === "success") return <SuccessPanel state={state} dict={dict} onAgain={() => { reset(); setV({}); }} />;
+  if (state.status === "success" || state.status === "unavailable") return <SuccessPanel state={state} dict={dict} onAgain={() => { reset(); setV({}); }} />;
+  if (STATIC && !FORM_ENDPOINT) return <SuccessPanel state={{ status: "unavailable" }} dict={dict} onAgain={() => undefined} />;
 
   const labelFor = (k: SimpleField) =>
     k === "subject" && type === "appointment" ? f.purpose : k === "subject" && type === "suggestion" ? f.subject : (f as Record<string, string>)[k];

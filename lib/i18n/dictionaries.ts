@@ -345,8 +345,11 @@ const mr = {
       title: "तक्रार नोंद झाली",
       reference: "संदर्भ क्रमांक",
       text: "आपली तक्रार या संकेतस्थळाच्या प्रणालीत नोंदवली गेली आहे. प्रतिसादासाठी हा संदर्भ क्रमांक जतन करून ठेवा.",
+      textNoReference: "आपली माहिती प्राप्त झाली आहे. धन्यवाद.",
       another: "आणखी एक तक्रार नोंदवा",
     },
+    staticNotice:
+      "या संकेतस्थळाच्या स्थिर (स्टॅटिक) आवृत्तीवर ऑनलाइन नोंदणी उपलब्ध नाही. कृपया खालील महानगरपालिका हेल्पलाइन क्रमांकांवर संपर्क साधा किंवा महापौर कार्यालयाला भेट द्या.",
     infoTitle: "ठाणे महानगरपालिका — महत्त्वाची नागरिक माहिती",
     infoNote: "खालील माहिती ठाणे महानगरपालिकेच्या अधिकृत संकेतस्थळावरून घेतली आहे.",
     helpline: "तक्रार / मदत हेल्पलाइन",
@@ -379,6 +382,7 @@ const mr = {
     tmcSite: "thanecity.gov.in",
     sent: "संदेश पाठवला गेला. धन्यवाद!",
     submit: "संदेश पाठवा",
+    staticNotice: "या स्थिर (स्टॅटिक) आवृत्तीवर संपर्क फॉर्म उपलब्ध नाही. कृपया महापौर कार्यालयाला भेट द्या किंवा महानगरपालिका हेल्पलाइनवर संपर्क साधा.",
   },
   footer: {
     intro:
@@ -809,8 +813,11 @@ const en: Dictionary = {
       title: "Grievance recorded",
       reference: "Reference number",
       text: "Your grievance has been recorded in this website's system. Please keep this reference number for follow-up.",
+      textNoReference: "Your submission has been received. Thank you.",
       another: "Submit another grievance",
     },
+    staticNotice:
+      "Online submission is not available on this static version of the website. Please use the Municipal Corporation helplines below or visit the Mayor's Office.",
     infoTitle: "Thane Municipal Corporation — Important Citizen Information",
     infoNote: "The information below is taken from the Thane Municipal Corporation's official website.",
     helpline: "Grievance / help helpline",
@@ -843,6 +850,7 @@ const en: Dictionary = {
     tmcSite: "thanecity.gov.in",
     sent: "Your message has been sent. Thank you!",
     submit: "Send message",
+    staticNotice: "The contact form is not available on this static version. Please visit the Mayor's Office or use the Municipal Corporation helpline.",
   },
   footer: {
     intro:

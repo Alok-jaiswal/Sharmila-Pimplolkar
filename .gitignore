@@ -6,3 +6,5 @@ data/store/uploads/*
 data/store/.session-secret
 tsconfig.tsbuildinfo
 .push-env
+out/
+.static-export-tmp/

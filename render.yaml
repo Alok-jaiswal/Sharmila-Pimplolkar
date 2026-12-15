@@ -1,27 +1,24 @@
-# Render Blueprint — deploys the full Next.js site (public pages, forms, admin panel).
-# Docs: https://render.com/docs/blueprint-spec
+# Render Blueprint — frontend-only static deployment (no server code).
+# Public pages in Marathi and English; forms show a notice unless NEXT_PUBLIC_FORM_ENDPOINT is set
+# to a form service (Formspree, Getform, etc.). Docs: https://render.com/docs/blueprint-spec
 services:
   - type: web
     name: sharmila-pimplolkar-website
-    runtime: node
-    plan: free
+    runtime: static
     branch: feature/thane-mayor-website
-    buildCommand: npm install && npm run build
-    startCommand: npm run start
-    healthCheckPath: /mr
+    buildCommand: npm install && npm run export:static
+    staticPublishPath: out
+    headers:
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /_next/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
     envVars:
       - key: NODE_VERSION
         value: 22
       - key: NEXT_PUBLIC_SITE_URL
-        sync: false # enter your Render URL, e.g. https://sharmila-pimplolkar-website.onrender.com
-      - key: ADMIN_PASSWORD
-        sync: false # choose a strong password for the admin account
-      - key: EDITOR_PASSWORD
-        sync: false # choose a strong password for the editor account
-      - key: SESSION_SECRET
-        generateValue: true
-      # Optional: forward citizen grievances to an authorised grievance-management API
-      # - key: GRIEVANCE_API_URL
-      #   sync: false
-      # - key: GRIEVANCE_API_KEY
-      #   sync: false
+        sync: false # your Render URL, e.g. https://sharmila-pimplolkar-website.onrender.com
+      - key: NEXT_PUBLIC_FORM_ENDPOINT
+        sync: false # optional: form-service URL to receive citizen/contact submissions

@@ -7,7 +7,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.sharmilapimplo
 export const siteConfig = {
   url: SITE_URL,
   name: "Sharmila Pimplolkar — Mayor, Thane",
-  ogImage: "/og",
+  ogImage: process.env.NEXT_PUBLIC_STATIC_EXPORT === "true" ? "/og.png" : "/og",
 };
 
 type SeoInput = {

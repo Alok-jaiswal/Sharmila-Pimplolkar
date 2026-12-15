@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, siteConfig } from "@/lib/seo";
 import Hero from "@/components/home/Hero";
 import Intro from "@/components/home/Intro";
 import FocusAreas from "@/components/home/FocusAreas";
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!locales.includes(lang as Locale)) return {};
   const dict = getDictionary(lang as Locale);
-  return buildMetadata({ lang: lang as Locale, path: "/", description: dict.meta.defaultDescription, image: "/og" });
+  return buildMetadata({ lang: lang as Locale, path: "/", description: dict.meta.defaultDescription, image: siteConfig.ogImage });
 }
 
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {

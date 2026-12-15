@@ -8,8 +8,22 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
+const STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
+
 export default function ContactForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const c = dict.contact;
+  if (STATIC && !FORM_ENDPOINT) {
+    return (
+      <div>
+        <h2 className="font-display text-[22px] font-semibold text-navy-900">{c.formTitle}</h2>
+        <div className="mt-4 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden />
+          <p className="text-[13.5px] leading-relaxed text-amber-900">{c.staticNotice}</p>
+        </div>
+      </div>
+    );
+  }
   const [v, setV] = useState({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -32,7 +46,7 @@ export default function ContactForm({ lang, dict }: { lang: Locale; dict: Dictio
       fd.set("email", v.email);
       fd.set("subject", v.subject);
       fd.set("message", v.message);
-      const res = await fetch("/api/citizen", { method: "POST", body: fd });
+      const res = await fetch(STATIC ? FORM_ENDPOINT : "/api/citizen", { method: "POST", body: fd, headers: STATIC ? { Accept: "application/json" } : undefined });
       setStatus(res.ok ? "success" : "error");
     } catch {
       setStatus("error");
