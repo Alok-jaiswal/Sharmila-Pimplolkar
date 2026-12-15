@@ -1,0 +1,7 @@
+node_modules
+.next
+data/store/*.json
+data/store/uploads/*
+!data/store/.gitkeep
+data/store/.session-secret
+tsconfig.tsbuildinfo

@@ -1,0 +1,108 @@
+import type { FocusArea } from "./types";
+
+export const focusAreas: FocusArea[] = [
+  {
+    id: "infrastructure",
+    title: { mr: "शहरी पायाभूत सुविधा विकास", en: "Urban Infrastructure Development" },
+    text: {
+      mr: "आपत्कालीन प्रतिसाद व्यवस्था, रस्ते आणि सार्वजनिक उपयुक्तता यांच्या आधुनिकीकरणासाठी काम.",
+      en: "Modernising emergency response, roads and public utilities for a growing city.",
+    },
+    image: "/images/photos/vehicles.jpg",
+    imageAlt: { mr: "लोकार्पित अग्निशमन वाहनासमोर महापौर", en: "The Mayor in front of the commissioned fire vehicle" },
+    imageCredit: { mr: "फ्री प्रेस जर्नल", en: "Free Press Journal" },
+    icon: "infrastructure",
+    href: "/development-works#emergency-utility-vehicles",
+  },
+  {
+    id: "clean-green",
+    title: { mr: "स्वच्छ व हिरवे ठाणे", en: "Clean and Green Thane" },
+    text: {
+      mr: "वार्डस्तरावर डीप क्लीन ड्राइव्ह आणि नागरिकांच्या सहभागाने स्वच्छतेची जनचळवळ.",
+      en: "Ward-level Deep Clean Drives and a people's movement for cleanliness with citizen participation.",
+    },
+    image: "/images/photos/clean-drive.jpg",
+    imageAlt: { mr: "स्वच्छता मोहिमेत महापौर", en: "The Mayor during the cleanliness drive" },
+    imageCredit: { mr: "फ्री प्रेस जर्नल", en: "Free Press Journal" },
+    icon: "leaf",
+    href: "/development-works#deep-clean-drive",
+  },
+  {
+    id: "women",
+    title: { mr: "महिला सक्षमीकरण", en: "Women's Empowerment" },
+    text: {
+      mr: "महिला नेतृत्व, आर्थिक स्वातंत्र्य आणि सांस्कृतिक अभिव्यक्तीसाठी मंच उपलब्ध करणे.",
+      en: "Platforms for women's leadership, economic independence and cultural expression.",
+    },
+    image: "/images/photos/womens-day.jpg",
+    imageAlt: { mr: "महिला दिन स्पर्धेत महापौर", en: "The Mayor at the Women's Day competition" },
+    imageCredit: { mr: "फ्री प्रेस जर्नल", en: "Free Press Journal" },
+    icon: "women",
+    href: "/about",
+  },
+  {
+    id: "health-safety",
+    title: { mr: "सार्वजनिक आरोग्य व सुरक्षा", en: "Public Health and Safety" },
+    text: {
+      mr: "रेबीजमुक्त ठाणे मोहीम आणि अग्निसुरक्षा क्षमतेत वाढ — नागरिकांच्या सुरक्षेला प्राधान्य.",
+      en: "The Rabies-Free Thane drive and stronger fire-safety capacity put citizens' safety first.",
+    },
+    image: "/images/photos/rabies-launch.jpg",
+    imageAlt: { mr: "‘रेबीजमुक्त ठाणे’ उद्घाटन", en: "Launch of the Rabies-Free Thane drive" },
+    imageCredit: { mr: "फ्री प्रेस जर्नल", en: "Free Press Journal" },
+    icon: "heart",
+    href: "/development-works#rabies-free-thane",
+  },
+  {
+    id: "education",
+    title: { mr: "शिक्षण व सामाजिक कल्याण", en: "Education and Social Welfare" },
+    text: {
+      mr: "विद्यार्थ्यांमध्ये संविधान मूल्यांची जागृती आणि सामाजिक कल्याण उपक्रमांना चालना.",
+      en: "Constitutional awareness among students and momentum for social welfare initiatives.",
+    },
+    image: "/images/photos/samvidhan.jpg",
+    imageAlt: { mr: "संविधान सेल्फी पॉइंटवर महापौर", en: "The Mayor at the Constitution Selfie Point" },
+    imageCredit: { mr: "फ्री प्रेस जर्नल", en: "Free Press Journal" },
+    icon: "book",
+    href: "/events",
+  },
+  {
+    id: "citizen-services",
+    title: { mr: "नागरिक सेवा", en: "Citizen Services" },
+    text: {
+      mr: "पाणीपुरवठ्यापासून तक्रार निवारणापर्यंत — नागरिकांच्या मूलभूत गरजांना प्राधान्य.",
+      en: "From water supply to grievance redressal — citizens' basic needs come first.",
+    },
+    image: "/images/photos/water-review.jpg",
+    imageAlt: { mr: "पाणीपुरवठा समीक्षा बैठक", en: "Water supply review meeting" },
+    imageCredit: { mr: "फ्री प्रेस जर्नल", en: "Free Press Journal" },
+    icon: "users",
+    href: "/development-works#water-scarcity-review",
+  },
+  {
+    id: "environment",
+    title: { mr: "पर्यावरण संरक्षण", en: "Environmental Protection" },
+    text: {
+      mr: "ठाणे खाडी व तलाबांचे जतन, वृक्षारोपण आणि शाश्वत शहर विकास.",
+      en: "Conserving Thane Creek and the city's lakes, tree plantation and sustainable urban development.",
+    },
+    image: "/images/photos/thane-creek-flamingoes.jpg",
+    imageAlt: { mr: "ठाणे खाडीतील फ्लेमिंगो", en: "Flamingoes at Thane Creek" },
+    imageCredit: { mr: "विकिमीडिया कॉमन्स (CC BY-SA 4.0)", en: "Wikimedia Commons (CC BY-SA 4.0)" },
+    icon: "globe",
+    href: "/vision",
+  },
+  {
+    id: "disability",
+    title: { mr: "दिव्यांग कल्याण", en: "Disability Welfare" },
+    text: {
+      mr: "आर्थिक मदत, रोजगार, घरकुल आणि डिजिटल सेवा यांसाठी दिव्यांग संस्थांसोबत संवाद.",
+      en: "Dialogue with disability organisations on financial assistance, employment, housing and digital services.",
+    },
+    image: "/images/photos/divyang-review.jpg",
+    imageAlt: { mr: "दिव्यांग कल्याण समीक्षा बैठक", en: "Disability welfare review meeting" },
+    imageCredit: { mr: "फ्री प्रेस जर्नल", en: "Free Press Journal" },
+    icon: "accessibility",
+    href: "/development-works#divyang-welfare-review",
+  },
+];

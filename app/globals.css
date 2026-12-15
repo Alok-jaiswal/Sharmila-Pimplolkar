@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-navy-950: #06102a;
+  --color-navy-900: #0b1f3f;
+  --color-navy-800: #102a56;
+  --color-navy-700: #17356b;
+  --color-navy-600: #22478a;
+  --color-navy-500: #2f5aa8;
+
+  --color-saffron-50: #fff5ea;
+  --color-saffron-100: #ffe6cc;
+  --color-saffron-400: #ff9a3c;
+  --color-saffron-500: #f4821f;
+  --color-saffron-600: #e06f0e;
+  --color-saffron-700: #bd5a0a;
+
+  --color-gold-300: #e6cf8a;
+  --color-gold-400: #d9b85f;
+  --color-gold-500: #c9a24a;
+  --color-gold-600: #b08a36;
+  --color-gold-700: #8c6d28;
+
+  --color-cream-50: #fdfbf6;
+  --color-cream-100: #f8f4ea;
+  --color-cream-200: #f1ebdc;
+
+  --color-ink-900: #121826;
+  --color-ink-700: #2d3748;
+  --color-ink-600: #44506a;
+  --color-ink-500: #5b6780;
+  --color-ink-400: #7a859c;
+  --color-ink-300: #aab3c4;
+  --color-ink-200: #d6dbe5;
+  --color-ink-100: #e9ecf2;
+  --color-ink-50: #f4f6fa;
+
+  /* Typography — stacks are swapped per language below */
+  --font-sans: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+/* Language-specific font stacks */
+:root {
+  /* Devanagari fallbacks are kept in every stack so Marathi snippets (e.g. the language switcher) render on English pages too */
+  --font-sans-stack: var(--font-inter), var(--font-noto-dev), system-ui, sans-serif;
+  --font-display-stack: var(--font-playfair), var(--font-tiro), var(--font-noto-dev), Georgia, serif;
+}
+:lang(mr) {
+  --font-sans-stack: var(--font-noto-dev), var(--font-inter), system-ui, sans-serif;
+  --font-display-stack: var(--font-tiro), var(--font-noto-dev), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-white text-ink-700 antialiased;
+  font-feature-settings: "kern", "liga";
+}
+
+/* Marathi body copy reads better with a touch more leading */
+:lang(mr) body,
+:lang(mr) p,
+:lang(mr) li {
+  line-height: 1.75;
+}
+
+/* Headings */
+.font-display {
+  letter-spacing: -0.01em;
+}
+:lang(mr) .font-display {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+/* Focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-saffron-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Paper texture used in a few light sections */
+.paper {
+  background-color: var(--color-cream-50);
+  background-image: radial-gradient(var(--color-ink-200) 0.6px, transparent 0.6px);
+  background-size: 18px 18px;
+}
+
+/* Saffron-gold gradient text helper */
+.text-gradient-gold {
+  background: linear-gradient(100deg, #f4821f 0%, #d9b85f 50%, #f4821f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scrollbar for filter chips */
+.chip-scroll {
+  scrollbar-width: none;
+}
+.chip-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
