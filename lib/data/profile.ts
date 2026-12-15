@@ -170,9 +170,9 @@ export interface SocialLink {
  * verified so far; add the Mayor's official accounts below once confirmed — icons appear automatically.
  */
 export const socialLinks: SocialLink[] = [
+  { platform: "facebook", url: "https://www.facebook.com/sharmilarohitpimpalolkar/", label: { mr: "फेसबुक", en: "Facebook" } },
+  { platform: "instagram", url: "https://www.instagram.com/sharmila_rohit_pimpalolkar", label: { mr: "इन्स्टाग्राम", en: "Instagram" } },
   { platform: "x", url: tmcContact.officialX, label: { mr: "ठाणे महानगरपालिका (X / ट्विटर)", en: "Thane Municipal Corporation (X / Twitter)" } },
-  // { platform: "facebook", url: "https://www.facebook.com/…", label: { mr: "फेसबुक", en: "Facebook" } },
-  // { platform: "instagram", url: "https://www.instagram.com/…", label: { mr: "इन्स्टाग्राम", en: "Instagram" } },
   // { platform: "youtube", url: "https://www.youtube.com/@…", label: { mr: "यूट्यूब", en: "YouTube" } },
   // { platform: "whatsapp", url: "https://wa.me/91…", label: { mr: "व्हॉट्सॲप", en: "WhatsApp" } },
 ];

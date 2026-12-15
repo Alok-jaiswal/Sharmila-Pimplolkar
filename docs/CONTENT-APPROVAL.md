@@ -67,7 +67,7 @@ News photographs remain the copyright of the respective publications/photographe
 | Date of birth, education, family | Not found in reliable sources | Written confirmation |
 | Awards / honours | Not found | Written confirmation |
 | Personal/official mobile, email | Policy: never invent contact details | Verified office contact details |
-| Personal social media accounts | Only the TMC's official X account is verified | Verified handles |
+| Social media links in footer | Facebook (facebook.com/sharmilarohitpimpalolkar) and Instagram (instagram.com/sharmila_rohit_pimpalolkar) supplied by the website owner; X link is the official TMC account | Confirmation that the Facebook/Instagram accounts are official |
 | Upcoming events | None officially announced at build time | Press releases / announcements |
 | Authorisation status | Site is presented as an independent public information website | Confirmation if this is to be the authorised official website (update footer/disclaimer/Schema.org accordingly) |
 | Image permissions | News photographs used under attribution | Written permission or replacement with official photographs |
