@@ -72,7 +72,6 @@ export default function VisionPreview({ lang, dict }: { lang: Locale; dict: Dict
                 </span>
                 <h3 className="font-display text-[20px] font-semibold">{dict.home.visionPriorities}</h3>
               </div>
-              <p className="mt-2 text-[12.5px] text-white/55">{dict.vision.note}</p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {priorities.map((p) => (
                   <li key={p.title.en} className="flex items-center gap-3 rounded-2xl bg-white/5 px-4 py-3.5 ring-1 ring-white/10 transition hover:bg-white/10">

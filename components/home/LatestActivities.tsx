@@ -47,7 +47,6 @@ export default function LatestActivities({ lang, dict }: { lang: Locale; dict: D
                       {first.location[lang]}
                     </span>
                   </div>
-                  <p className="mt-3 text-[11px] text-white/45">{dict.common.photoCredit}: {first.imageCredit[lang]}</p>
                 </div>
               </Link>
             </Reveal>

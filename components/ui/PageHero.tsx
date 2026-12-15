@@ -59,7 +59,6 @@ export default function PageHero({ lang, dict, title, lead, crumbs = [], image }
         </nav>
         <h1 className="font-display max-w-4xl text-[32px] font-semibold leading-[1.15] sm:text-[40px] lg:text-[48px]">{title}</h1>
         {lead && <p className="mt-5 max-w-3xl text-[15.5px] leading-relaxed text-white/75 sm:text-[17px]">{lead}</p>}
-        {image?.credit && <p className="mt-6 text-[11px] text-white/40">{dict.common.photoCredit}: {image.credit}</p>}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(lang, items.map((c) => ({ name: c.label, path: c.path })))) }} />
       </Container>
     </section>

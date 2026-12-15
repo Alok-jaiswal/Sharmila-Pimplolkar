@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MapPin, Clock, Phone, Globe, ShieldCheck, ExternalLink } from "lucide-react";
+import { MapPin, Clock, Phone, Globe, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -69,7 +69,6 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
 
                 <div className="rounded-3xl bg-white p-6 ring-1 ring-ink-100">
                   <h3 className="font-display text-[18px] font-semibold text-navy-900">{c.socialTitle}</h3>
-                  <p className="mt-1 text-[12.5px] text-ink-400">{c.socialNote}</p>
                   <ul className="mt-4 space-y-2.5 text-[14px]">
                     <li>
                       <a href={tmcContact.officialX} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 font-medium text-navy-900 hover:text-saffron-600">
@@ -88,10 +87,6 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
                   </ul>
                 </div>
 
-                <div className="flex gap-3 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-[13px] leading-relaxed text-sky-900">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sky-700" aria-hidden />
-                  {c.verifiedNote}
-                </div>
               </div>
             </Reveal>
 

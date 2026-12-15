@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Info, Compass } from "lucide-react";
 import { notFound } from "next/navigation";
 import { locales, toDevanagari, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -32,16 +31,6 @@ export default async function VisionPage({ params }: { params: Promise<{ lang: s
 
       <section className="py-14 sm:py-16">
         <Container>
-          <Reveal className="mb-10 flex gap-3 rounded-2xl border border-violet-200 bg-violet-50 p-4 sm:p-5">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-violet-700" aria-hidden />
-            <div>
-              <p className="flex items-center gap-2 text-[13.5px] font-semibold text-violet-900">
-                <Compass className="h-4 w-4" aria-hidden />
-                {dict.vision.note}
-              </p>
-              <p className="mt-1 text-[13px] leading-relaxed text-violet-800/90">{dict.works.attributionNote}</p>
-            </div>
-          </Reveal>
 
           <div className="grid gap-6 md:grid-cols-2">
             {visionAreas.map((area, i) => (
@@ -51,7 +40,6 @@ export default async function VisionPage({ params }: { params: Promise<{ lang: s
                       <div className="relative aspect-[16/8] overflow-hidden">
                         <Image src={area.image} alt={area.imageAlt?.[locale] ?? ""} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />
                         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 to-transparent" aria-hidden />
-                        <div className="absolute bottom-3 left-4 flex items-center gap-2 text-[11px] text-white/75">{area.imageCredit && <span>{dict.common.photoCredit}: {area.imageCredit[locale]}</span>}</div>
                         <span className="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/90 text-navy-900 shadow-md backdrop-blur-sm transition group-hover:bg-saffron-500 group-hover:text-white">
                           <Icon name={area.icon} className="h-5 w-5" />
                         </span>
@@ -63,7 +51,6 @@ export default async function VisionPage({ params }: { params: Promise<{ lang: s
                         <span className="inline-flex h-20 w-20 items-center justify-center rounded-3xl bg-white/10 text-gold-300 ring-1 ring-white/20 backdrop-blur-sm">
                           <Icon name={area.icon} className="h-9 w-9" />
                         </span>
-                        <span className="absolute left-4 top-4 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/80 ring-1 ring-white/15">{dict.vision.note}</span>
                       </div>
                     )}
                     <div className="flex flex-1 flex-col p-6">

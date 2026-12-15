@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import { Info } from "lucide-react";
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { buildMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
-import Reveal from "@/components/ui/Reveal";
 import SectionCta from "@/components/ui/SectionCta";
 import WorksList from "@/components/works/WorksList";
 import { Suspense } from "react";
@@ -41,10 +39,6 @@ export default async function WorksPage({ params }: { params: Promise<{ lang: st
       />
       <section className="py-14 sm:py-16">
         <Container>
-          <Reveal className="mb-10 flex gap-3 rounded-2xl border border-saffron-200 bg-saffron-50 p-4 sm:p-5">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-saffron-600" aria-hidden />
-            <p className="text-[13.5px] leading-relaxed text-saffron-900">{dict.works.attributionNote}</p>
-          </Reveal>
           <Suspense>
             <WorksList lang={locale} dict={dict} works={works} />
           </Suspense>

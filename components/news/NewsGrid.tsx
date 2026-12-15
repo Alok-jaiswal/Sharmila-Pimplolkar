@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, ExternalLink, ArrowRight } from "lucide-react";
@@ -109,12 +108,6 @@ export default function NewsGrid({ lang, dict, items }: Props) {
 
       {list.length === 0 && <p className="rounded-2xl bg-ink-50 p-8 text-center text-sm text-ink-500">{dict.news.noResults}</p>}
 
-      <p className="mt-8 text-[12px] leading-relaxed text-ink-400">{dict.news.disclaimer}</p>
-      <p className="mt-2 text-[12px] text-ink-400">
-        <Link href={`/${lang}/gallery`} className="text-navy-900 underline decoration-gold-400 underline-offset-4 hover:text-saffron-600">
-          {dict.nav.gallery}
-        </Link>
-      </p>
     </div>
   );
 }

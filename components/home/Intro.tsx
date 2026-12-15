@@ -34,9 +34,6 @@ export default function Intro({ lang, dict }: { lang: Locale; dict: Dictionary }
                   className="object-cover object-[50%_40%]"
                 />
               </div>
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/80 to-transparent p-5 pt-16">
-                <p className="text-[11px] text-white/70">{dict.common.photoCredit}: Free Press Journal · 11 Feb 2026</p>
-              </div>
             </div>
           </Reveal>
 

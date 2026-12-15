@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Building2, Award, MapPinned, ChevronDown } from "lucide-react";
 import { useRef } from "react";
@@ -104,13 +103,6 @@ export default function Hero({ lang, dict }: Props) {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-[50%_55%]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" aria-hidden />
-              <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-4 sm:p-5">
-                <p className="max-w-[70%] text-[11.5px] leading-snug text-white/70">{dict.common.photoCredit}: {profile.heroImageCredit[lang]}</p>
-                <Link href={`/${lang}/gallery`} className="rounded-full bg-white/15 px-3 py-1.5 text-[11.5px] font-semibold text-white backdrop-blur-sm ring-1 ring-white/30 transition hover:bg-white/25">
-                  {dict.nav.gallery}
-                </Link>
-              </div>
             </div>
 
             {/* Floating chips */}

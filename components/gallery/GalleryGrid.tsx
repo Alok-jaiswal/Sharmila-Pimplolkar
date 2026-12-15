@@ -104,7 +104,6 @@ export default function GalleryGrid({ lang, dict, photos }: Props) {
         </AnimatePresence>
       </motion.div>
 
-      <p className="mt-8 text-[12px] leading-relaxed text-ink-400">{dict.gallery.copyrightNote}</p>
 
       {/* Lightbox */}
       <AnimatePresence>

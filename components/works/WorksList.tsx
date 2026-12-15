@@ -90,7 +90,7 @@ export default function WorksList({ lang, dict, works }: Props) {
             >
               <div className="grid lg:grid-cols-12">
                 <div className="relative lg:col-span-5">
-                  <Photo src={w.image} alt={w.imageAlt[lang]} credit={w.imageCredit[lang]} ratio="aspect-[16/10] lg:aspect-auto lg:h-full" rounded="rounded-none" sizes="(max-width: 1024px) 100vw, 40vw" />
+                  <Photo src={w.image} alt={w.imageAlt[lang]} ratio="aspect-[16/10] lg:aspect-auto lg:h-full" rounded="rounded-none" sizes="(max-width: 1024px) 100vw, 40vw" />
                   <div className="absolute left-4 top-4"><StatusBadge status={w.status} lang={lang} className="bg-white/90 shadow-sm" /></div>
                 </div>
                 <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">

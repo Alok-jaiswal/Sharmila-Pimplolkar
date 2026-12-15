@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarCheck, Landmark, MapPinned, Vote, Info, ArrowRight, Quote } from "lucide-react";
+import { CalendarCheck, Landmark, MapPinned, Vote, ArrowRight, Quote } from "lucide-react";
 import { locales, formatDate, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { buildMetadata } from "@/lib/seo";
@@ -49,9 +49,6 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                 <div className="aspect-[16/11]">
                   <Image src="/images/photos/pudhari-oath.jpg" alt={profile.heroImageAlt[locale]} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/80 to-transparent p-4 pt-12">
-                  <p className="text-[11px] text-white/75">{dict.common.photoCredit}: {profile.heroImageCredit[locale]}</p>
-                </div>
               </div>
               <dl className="mt-6 grid gap-3 rounded-2xl bg-white p-5 ring-1 ring-ink-100 sm:grid-cols-2">
                 {[
@@ -75,13 +72,6 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
 
             <div className="lg:col-span-7">
               <SectionHeading eyebrow={a.personalTitle} title={profile.name[locale]} lead={a.personalText} />
-              <Reveal delay={0.1} className="mt-8 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
-                <Info className="h-5 w-5 shrink-0 text-amber-600" aria-hidden />
-                <div>
-                  <p className="text-[13.5px] font-semibold text-amber-900">{a.pendingTitle}</p>
-                  <p className="mt-1 text-[13px] leading-relaxed text-amber-800/90">{a.pendingText}</p>
-                </div>
-              </Reveal>
 
               <Reveal delay={0.15} className="mt-10">
                 <h3 className="font-display text-[22px] font-semibold text-navy-900">{a.municipalTitle}</h3>
@@ -135,7 +125,6 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                 <div className="aspect-[4/3]">
                   <Image src="/images/photos/pti-election.jpg" alt={locale === "mr" ? "निवडीनंतर महापौर शर्मिला पिंपळोलकर आणि उपमहापौर कृष्णा पाटील" : "Mayor Sharmila Pimplolkar and Deputy Mayor Krishna Patil after the election"} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
                 </div>
-                <p className="absolute bottom-2 right-3 rounded bg-navy-950/50 px-2 py-0.5 text-[11px] text-white/80">{dict.common.photoCredit}: PTI / The Tribune</p>
               </div>
             </Reveal>
             <div className="lg:col-span-7">

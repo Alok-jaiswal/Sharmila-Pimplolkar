@@ -90,7 +90,6 @@ function EventCard({ e, lang, dict, id }: { e: EventItem; lang: Locale; dict: Re
           <Image src={e.image} alt={e.imageAlt?.[lang] ?? ""} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950/50 to-transparent" aria-hidden />
           <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-navy-900 shadow-sm">{dict.events.types[e.type]}</span>
-          {e.imageCredit && <span className="absolute bottom-2 right-3 text-[11px] text-white/75">{e.imageCredit[lang]}</span>}
         </Link>
       )}
       <div className="flex flex-1 flex-col p-5 sm:p-6">

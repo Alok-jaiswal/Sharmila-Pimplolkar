@@ -27,7 +27,6 @@ export default function FocusAreas({ lang, dict }: { lang: Locale; dict: Diction
                   <span className="absolute left-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/90 text-navy-900 shadow-md backdrop-blur-sm transition group-hover:bg-saffron-500 group-hover:text-white">
                     <Icon name={area.icon} className="h-5 w-5" />
                   </span>
-                  <span className="absolute bottom-2 right-3 text-[11px] text-white/70">{area.imageCredit[lang]}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-display text-[17px] font-semibold leading-snug text-navy-900">{area.title[lang]}</h3>

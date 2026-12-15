@@ -32,7 +32,7 @@ export default function Header({ lang, dict }: HeaderProps) {
   }, []);
 
   useEffect(() => {
-    const rest = pathname.replace(/^\/(mr|en)/, "").replace(/\/$/, "");
+    const rest = pathname.replace(/^\/(mr|en)\/?/, "").replace(/\/+$/, "");
     setActive(rest);
     setOpen(false);
   }, [pathname]);

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MapPin, Phone, Globe, ShieldAlert, ExternalLink, HeartHandshake, AlertTriangle } from "lucide-react";
+import { MapPin, Phone, Globe, ShieldAlert, ExternalLink, HeartHandshake } from "lucide-react";
+import SocialIcons from "@/components/layout/SocialIcons";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { navItems, tmcContact } from "@/lib/data/profile";
@@ -101,32 +102,12 @@ export default function Footer({ lang, dict }: Props) {
                   {dict.citizen.helpline}: <span dir="ltr">{tmcContact.helpline}</span>
                 </span>
               </p>
-              <p className="text-xs leading-relaxed text-white/55">{dict.contact.verifiedNote}</p>
             </address>
-            <div className="mt-5">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">{dict.contact.socialTitle}</h4>
-              <a
-                href={tmcContact.officialX}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-white/80 transition hover:border-saffron-400 hover:text-saffron-400"
-              >
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z" />
-                </svg>
-                {dict.contact.tmcX}
-              </a>
+            <div className="mt-6">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">{dict.footer.follow}</h4>
+              <SocialIcons lang={lang} />
             </div>
           </div>
-        </div>
-
-        {/* Independence statement */}
-        <div className="mt-14 flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-5 sm:flex-row sm:items-start">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-gold-400" aria-hidden />
-          <p className="text-sm leading-relaxed text-white/70">
-            <span className="font-semibold text-white">{dict.disclaimer.title}: </span>
-            {dict.footer.independence}
-          </p>
         </div>
 
         {/* Bottom bar */}
@@ -146,7 +127,6 @@ export default function Footer({ lang, dict }: Props) {
             </a>
           </div>
         </div>
-        <p className="mt-4 text-[11px] text-white/40">{dict.footer.credits}</p>
       </div>
     </footer>
   );

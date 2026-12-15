@@ -149,13 +149,6 @@ export default function CitizenConnect({ lang, dict }: { lang: Locale; dict: Dic
               <ExternalLink className="h-3.5 w-3.5" aria-hidden />
             </a>
           </div>
-          <div className="rounded-3xl bg-cream-50 p-6 ring-1 ring-ink-100">
-            <h3 className="font-display text-[18px] font-semibold text-navy-900">{dict.nav.works}</h3>
-            <p className="mt-2 text-[13.5px] leading-relaxed text-ink-500">{dict.works.attributionNote}</p>
-            <Link href={`/${lang}/development-works`} className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-saffron-600 hover:text-saffron-700">
-              {dict.common.viewAll} →
-            </Link>
-          </div>
         </aside>
       </div>
     </Container>
