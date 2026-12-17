@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Loader2, Lock, AlertCircle, ShieldAlert } from "lucide-react";
-import { BrandMark } from "@/components/ui/BrandMark";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 
 export default function AdminLoginPage() {
@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
       <div className="absolute -left-24 top-10 h-80 w-80 rounded-full bg-saffron-500/15 blur-3xl" aria-hidden />
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="relative w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
         <div className="flex items-center gap-3">
-          <BrandMark className="h-11 w-11" />
+          <Image src="/images/logo.png" alt="Shiv Sena" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
           <div>
             <h1 className="font-display text-[20px] font-semibold text-navy-900">Admin Panel</h1>
             <p className="text-[12px] text-ink-400">Mayor's Office website — content & submissions</p>

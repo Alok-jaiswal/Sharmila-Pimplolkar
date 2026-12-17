@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { promises as fs } from "node:fs";
+import path from "node:path";
 
 export const runtime = "nodejs";
 
@@ -6,6 +8,7 @@ const size = { width: 1200, height: 630 };
 
 /** Default Open Graph card — brand colours, no photographic claims. */
 export async function GET() {
+  const logo = (await fs.readFile(path.join(process.cwd(), "public", "images", "logo.png"))).toString("base64");
   return new ImageResponse(
     (
       <div
@@ -22,20 +25,11 @@ export async function GET() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 999,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: "2px solid #d9b85f",
-              background: "#102a56",
-            }}
-          >
-            <div style={{ width: 30, height: 15, borderRadius: "30px 30px 0 0", background: "linear-gradient(90deg,#ff9a3c,#d9b85f)" }} />
-          </div>
+          <img
+            src={`data:image/png;base64,${logo}`}
+            alt="Shiv Sena"
+            style={{ width: 72, height: 72, borderRadius: 999, objectFit: "cover", border: "2px solid #d9b85f" }}
+          />
           <div style={{ display: "flex", flexDirection: "column", fontSize: 22, letterSpacing: 4, color: "#d9b85f", textTransform: "uppercase" }}>Mayor's Office · Thane</div>
         </div>
 

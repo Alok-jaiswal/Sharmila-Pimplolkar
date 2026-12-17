@@ -4,7 +4,7 @@ import SocialIcons from "@/components/layout/SocialIcons";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { navItems, tmcContact } from "@/lib/data/profile";
-import { BrandMark } from "@/components/ui/BrandMark";
+import Image from "next/image";
 
 interface Props {
   lang: Locale;
@@ -26,7 +26,7 @@ export default function Footer({ lang, dict }: Props) {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">
-              <BrandMark className="h-12 w-12" />
+              <Image src="/images/logo.png" alt="शिवसेना" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
               <div>
                 <p className="font-display text-xl font-semibold text-white">{dict.home.heroTitle}</p>
                 <p className="mt-0.5 text-xs font-medium uppercase tracking-[0.16em] text-gold-300">{dict.common.mayor}</p>

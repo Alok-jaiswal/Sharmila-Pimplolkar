@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import AdminNav from "@/components/admin/AdminNav";
-import { BrandMark } from "@/components/ui/BrandMark";
+import Image from "next/image";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +16,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <div className="flex min-w-0 flex-1 flex-col pt-12 lg:pt-0">
         <header className="flex items-center justify-between border-b border-ink-100 bg-white px-4 py-3 lg:px-8">
           <div className="flex items-center gap-3 lg:hidden">
-            <BrandMark className="h-8 w-8" />
+            <Image src="/images/logo.png" alt="Shiv Sena" width={32} height={32} className="h-8 w-8 rounded-full object-cover" />
             <span className="font-display text-[16px] font-semibold text-navy-900">Admin Panel</span>
           </div>
           <div className="hidden items-center gap-2 text-[13px] text-ink-500 lg:block">
