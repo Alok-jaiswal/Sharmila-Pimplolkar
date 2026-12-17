@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -8,7 +9,6 @@ import { Menu, X, ChevronRight, Phone } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { navItems, tmcContact } from "@/lib/data/profile";
-import { BrandMark } from "@/components/ui/BrandMark";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 
 interface HeaderProps {
@@ -70,7 +70,7 @@ export default function Header({ lang, dict }: HeaderProps) {
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3 lg:px-6">
           <Link href={hrefFor("")} className="group flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label={dict.nav.home}>
-            <BrandMark className="h-11 w-11 shrink-0" />
+            <Image src="/images/logo.png" alt="शिवसेना" width={44} height={44} priority className="h-11 w-11 shrink-0 rounded-full object-cover" />
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="font-display text-[14px] font-semibold leading-tight text-navy-900 sm:whitespace-nowrap sm:text-[18px] 2xl:text-[19px]">{dict.home.heroTitle}</span>
               <span className="hidden whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-saffron-600 sm:block sm:text-[11.5px]">{dict.common.mayor}</span>
@@ -143,7 +143,7 @@ export default function Header({ lang, dict }: HeaderProps) {
             >
               <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
                 <div className="flex items-center gap-3">
-                  <BrandMark className="h-9 w-9" />
+                  <Image src="/images/logo.png" alt="शिवसेना" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
                   <span className="font-display text-base font-semibold text-navy-900">{dict.home.heroTitle}</span>
                 </div>
                 <button type="button" onClick={() => setOpen(false)} className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-ink-50" aria-label={dict.nav.close}>
