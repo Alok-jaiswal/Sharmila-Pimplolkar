@@ -23,15 +23,15 @@ export default function Inspirations({ lang, dict, variant = "cream" }: Props) {
             <Reveal key={person.id} delay={i * 0.1} className="h-full">
               <article className="group relative flex h-full flex-col items-center rounded-3xl bg-white p-6 text-center ring-1 ring-ink-100 transition duration-500 hover:-translate-y-1 hover:shadow-[0_28px_56px_-28px_rgba(11,31,63,0.4)] sm:p-8">
                 <div className="absolute -top-3 h-px w-24 bg-gradient-to-r from-transparent via-gold-400 to-transparent" aria-hidden />
-                <div className="relative">
-                  <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-saffron-400/50 via-gold-400/30 to-transparent opacity-70 blur-sm transition group-hover:opacity-100" aria-hidden />
-                  <div className="relative h-44 w-44 overflow-hidden rounded-full ring-4 ring-white shadow-xl sm:h-52 sm:w-52">
+                <div className="relative w-full max-w-[340px]">
+                  <div className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-saffron-400/50 via-gold-400/30 to-transparent opacity-70 blur-sm transition group-hover:opacity-100" aria-hidden />
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-cream-100 to-white ring-2 ring-gold-400/50 shadow-xl">
                     <Image
                       src={person.image}
                       alt={person.imageAlt[lang]}
                       fill
-                      sizes="(max-width: 640px) 60vw, 240px"
-                      className="object-cover transition duration-700 group-hover:scale-105"
+                      sizes="(max-width: 640px) 80vw, 340px"
+                      className="object-contain p-2 transition duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
