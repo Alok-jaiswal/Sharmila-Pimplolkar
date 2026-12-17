@@ -13,6 +13,7 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal, { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import SectionCta from "@/components/ui/SectionCta";
+import Inspirations from "@/components/inspiration/Inspirations";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -148,6 +149,9 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
           </div>
         </Container>
       </section>
+
+      {/* Inspirations */}
+      <Inspirations lang={locale} dict={dict} variant="light" />
 
       {/* Philosophy quotes */}
       <section className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-24">

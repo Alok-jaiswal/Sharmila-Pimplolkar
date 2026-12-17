@@ -10,6 +10,7 @@ import LatestActivities from "@/components/home/LatestActivities";
 import VisionPreview from "@/components/home/VisionPreview";
 import SectionCta from "@/components/ui/SectionCta";
 import QuoteBand from "@/components/home/QuoteBand";
+import Inspirations from "@/components/inspiration/Inspirations";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -28,6 +29,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
     <>
       <Hero lang={locale} dict={dict} />
       <Intro lang={locale} dict={dict} />
+      <Inspirations lang={locale} dict={dict} variant="cream" />
       <FocusAreas lang={locale} dict={dict} />
       <LatestActivities lang={locale} dict={dict} />
       <QuoteBand lang={locale} dict={dict} />

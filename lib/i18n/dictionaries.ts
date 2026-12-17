@@ -120,6 +120,11 @@ const mr = {
       "तक्रार, सुचना किंवा अभिप्राय नोंदवा — आपला आवाज शहराच्या विकासाचा एक भाग आहे.",
     ctaButton: "नागरिक संवादावर जा",
   },
+  inspiration: {
+    eyebrow: "प्रेरणास्थान",
+    title: "ज्यांच्याकडून प्रेरणा",
+    lead: "सेवा, समर्पण आणि निर्भय नेतृत्वाचे जे आदर्श आम्हाला मार्गदर्शन देतात, त्यांच्याकडून प्रेरणा घेऊन पुढे जाण्याचा संकल्प.",
+  },
   about: {
     eyebrow: "परिचय",
     title: "सौ. शर्मिला रोहित पिंपळोलकर (गायकवाड)",
@@ -594,6 +599,11 @@ const en: Dictionary = {
     ctaTitle: "Your Participation as a Citizen",
     ctaText: "Submit a grievance, suggestion or feedback — your voice is part of the city's development.",
     ctaButton: "Go to Citizen Connect",
+  },
+  inspiration: {
+    eyebrow: "Our Inspirations",
+    title: "Those Who Inspire",
+    lead: "We draw our inspiration from the ideals of service, dedication and fearless leadership that guide our work.",
   },
   about: {
     eyebrow: "About Her",
