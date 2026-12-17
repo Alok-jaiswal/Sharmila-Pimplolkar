@@ -57,6 +57,14 @@ try {
   exitCode = result.status ?? 1;
 
   if (exitCode === 0) {
+    // With a custom distDir, Next writes the export into that directory instead of out/.
+    // Normalise to ./out (the publish directory used by static hosts).
+    const exportDir = existsSync("out/_next") ? "out" : ".next-static";
+    if (exportDir !== "out") {
+      rmSync("out", { recursive: true, force: true });
+      renameSync(exportDir, "out");
+    }
+
     // Root entry: remember the visitor's language choice, default to Marathi.
     writeFileSync(
       "out/index.html",
