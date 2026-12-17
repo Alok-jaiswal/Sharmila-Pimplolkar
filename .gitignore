@@ -9,3 +9,4 @@ tsconfig.tsbuildinfo
 out/
 .static-export-tmp/
 uploads/
+.next-static

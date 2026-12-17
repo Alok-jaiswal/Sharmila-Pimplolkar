@@ -10,6 +10,8 @@ const STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
 
 const nextConfig: NextConfig = {
   output: STATIC_EXPORT ? "export" : undefined,
+  // Keep the server build (.next) intact while producing the static export.
+  distDir: STATIC_EXPORT ? ".next-static" : undefined,
   trailingSlash: STATIC_EXPORT ? true : undefined,
   images: STATIC_EXPORT
     ? { unoptimized: true }
