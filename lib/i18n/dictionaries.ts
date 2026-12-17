@@ -350,6 +350,9 @@ const mr = {
     },
     staticNotice:
       "या संकेतस्थळाच्या स्थिर (स्टॅटिक) आवृत्तीवर ऑनलाइन नोंदणी उपलब्ध नाही. कृपया खालील महानगरपालिका हेल्पलाइन क्रमांकांवर संपर्क साधा किंवा महापौर कार्यालयाला भेट द्या.",
+    previewTitle: "पूर्वावलोकन",
+    previewText: "हे फॉर्म फक्त पूर्वावलोकनासाठी आहे. या आवृत्तीवर सबमिशन पाठवले जात नाही.",
+    previewBack: "फॉर्माकडे परत जा",
     infoTitle: "ठाणे महानगरपालिका — महत्त्वाची नागरिक माहिती",
     infoNote: "खालील माहिती ठाणे महानगरपालिकेच्या अधिकृत संकेतस्थळावरून घेतली आहे.",
     helpline: "तक्रार / मदत हेल्पलाइन",
@@ -383,6 +386,8 @@ const mr = {
     sent: "संदेश पाठवला गेला. धन्यवाद!",
     submit: "संदेश पाठवा",
     staticNotice: "या स्थिर (स्टॅटिक) आवृत्तीवर संपर्क फॉर्म उपलब्ध नाही. कृपया महापौर कार्यालयाला भेट द्या किंवा महानगरपालिका हेल्पलाइनवर संपर्क साधा.",
+    previewText: "हे फॉर्म फक्त पूर्वावलोकनासाठी आहे. या आवृत्तीवर संदेश पाठवला जात नाही.",
+    previewBack: "फॉर्माकडे परत जा",
   },
   footer: {
     intro:
@@ -818,6 +823,9 @@ const en: Dictionary = {
     },
     staticNotice:
       "Online submission is not available on this static version of the website. Please use the Municipal Corporation helplines below or visit the Mayor's Office.",
+    previewTitle: "Preview",
+    previewText: "This form is shown for preview only. Submissions are not sent from this version.",
+    previewBack: "Back to form",
     infoTitle: "Thane Municipal Corporation — Important Citizen Information",
     infoNote: "The information below is taken from the Thane Municipal Corporation's official website.",
     helpline: "Grievance / help helpline",
@@ -851,6 +859,8 @@ const en: Dictionary = {
     sent: "Your message has been sent. Thank you!",
     submit: "Send message",
     staticNotice: "The contact form is not available on this static version. Please visit the Mayor's Office or use the Municipal Corporation helpline.",
+    previewText: "This form is shown for preview only. Messages are not sent from this version.",
+    previewBack: "Back to form",
   },
   footer: {
     intro:

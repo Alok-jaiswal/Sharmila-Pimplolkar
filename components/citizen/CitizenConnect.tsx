@@ -212,7 +212,7 @@ interface FormProps {
   errMsg: Err;
 }
 
-type SubmitState = { status: "idle" | "submitting" | "success" | "error" | "unavailable"; reference?: string; forwarded?: boolean };
+type SubmitState = { status: "idle" | "submitting" | "success" | "error" | "preview"; reference?: string; forwarded?: boolean };
 
 /** Static builds have no API: submit to a form service when NEXT_PUBLIC_FORM_ENDPOINT is set, otherwise show a notice. */
 const STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
@@ -222,7 +222,8 @@ function useSubmit(lang: Locale) {
   const [state, setState] = useState<SubmitState>({ status: "idle" });
   const submit = async (form: FormData) => {
     if (STATIC && !FORM_ENDPOINT) {
-      setState({ status: "unavailable" });
+      // No server on static hosts: show the form for preview and never claim a submission was sent.
+      setState({ status: "preview" });
       return;
     }
     setState({ status: "submitting" });
@@ -246,17 +247,16 @@ function useSubmit(lang: Locale) {
 function SuccessPanel({ state, dict, onAgain }: { state: SubmitState; dict: Dictionary; onAgain: () => void }) {
   const c = dict.citizen;
   const ref = state.reference ?? "";
-  if (state.status === "unavailable") {
+  if (state.status === "preview") {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="py-6 text-center" role="status" aria-live="polite">
         <span className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-amber-50 text-amber-600 ring-8 ring-amber-50/60">
           <Info className="h-8 w-8" aria-hidden />
         </span>
-        <h3 className="font-display mt-5 text-[22px] font-semibold text-navy-900">{dict.contact.officeTitle}</h3>
-        <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ink-500">{c.staticNotice}</p>
-        <div className="mx-auto mt-5 inline-flex flex-col items-center gap-1 rounded-2xl bg-navy-900 px-6 py-4 text-white">
-          <span className="text-[11px] uppercase tracking-[0.16em] text-gold-300">{c.helpline}</span>
-          <a href="tel:+912225331590" className="font-mono text-[18px] tracking-wider" dir="ltr">{tmcContact.helpline}</a>
+        <h3 className="font-display mt-5 text-[22px] font-semibold text-navy-900">{c.previewTitle}</h3>
+        <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ink-500">{c.previewText}</p>
+        <div className="mt-5">
+          <Button variant="secondary" onClick={onAgain}>{c.previewBack}</Button>
         </div>
       </motion.div>
     );
@@ -338,8 +338,7 @@ function GrievanceForm({ lang, dict, errMsg }: FormProps) {
     await submit(fd);
   };
 
-  if (state.status === "success" || state.status === "unavailable") return <SuccessPanel state={state} dict={dict} onAgain={() => { reset(); setV({}); setFile(null); }} />;
-  if (STATIC && !FORM_ENDPOINT) return <SuccessPanel state={{ status: "unavailable" }} dict={dict} onAgain={() => undefined} />;
+  if (state.status === "success" || state.status === "preview") return <SuccessPanel state={state} dict={dict} onAgain={() => { reset(); setV({}); setFile(null); }} />;
 
   return (
     <form onSubmit={onSubmit} noValidate>
@@ -478,8 +477,7 @@ function SimpleForm({ lang, dict, type, title, fields, errMsg }: FormProps & { t
     await submit(fd);
   };
 
-  if (state.status === "success" || state.status === "unavailable") return <SuccessPanel state={state} dict={dict} onAgain={() => { reset(); setV({}); }} />;
-  if (STATIC && !FORM_ENDPOINT) return <SuccessPanel state={{ status: "unavailable" }} dict={dict} onAgain={() => undefined} />;
+  if (state.status === "success" || state.status === "preview") return <SuccessPanel state={state} dict={dict} onAgain={() => { reset(); setV({}); }} />;
 
   const labelFor = (k: SimpleField) =>
     k === "subject" && type === "appointment" ? f.purpose : k === "subject" && type === "suggestion" ? f.subject : (f as Record<string, string>)[k];

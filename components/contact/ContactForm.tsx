@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Loader2, CheckCircle2, AlertCircle, Send } from "lucide-react";
+import { Loader2, CheckCircle2, AlertCircle, Send, Info } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { Button } from "@/components/ui/Button";
@@ -13,20 +13,10 @@ const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
 
 export default function ContactForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const c = dict.contact;
-  if (STATIC && !FORM_ENDPOINT) {
-    return (
-      <div>
-        <h2 className="font-display text-[22px] font-semibold text-navy-900">{c.formTitle}</h2>
-        <div className="mt-4 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden />
-          <p className="text-[13.5px] leading-relaxed text-amber-900">{c.staticNotice}</p>
-        </div>
-      </div>
-    );
-  }
+  const PREVIEW_ONLY = STATIC && !FORM_ENDPOINT;
   const [v, setV] = useState({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "preview">("idle");
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,6 +27,10 @@ export default function ContactForm({ lang, dict }: { lang: Locale; dict: Dictio
     if (v.message.trim().length < 10) er.message = dict.citizen.errors.description;
     setErrors(er);
     if (Object.keys(er).length) return;
+    if (PREVIEW_ONLY) {
+      setStatus("preview");
+      return;
+    }
     setStatus("submitting");
     try {
       const fd = new FormData();
@@ -52,6 +46,19 @@ export default function ContactForm({ lang, dict }: { lang: Locale; dict: Dictio
       setStatus("error");
     }
   };
+
+  if (status === "preview") {
+    return (
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-8 text-center" role="status">
+        <Info className="mx-auto h-12 w-12 text-amber-600" aria-hidden />
+        <p className="font-display mt-4 text-[20px] font-semibold text-navy-900">{dict.citizen.previewTitle}</p>
+        <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-ink-500">{c.previewText}</p>
+        <div className="mt-5">
+          <Button variant="secondary" onClick={() => setStatus("idle")}>{c.previewBack}</Button>
+        </div>
+      </motion.div>
+    );
+  }
 
   if (status === "success") {
     return (
